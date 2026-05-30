@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Visit Us — Mukesh Brew Haven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: linear-gradient(135deg, var(--brown-deep), var(--brown-mid));
+      padding: 6rem 5% 3.5rem; text-align: center;
+    }
+    .page-header .section-label { margin-bottom: .8rem; display: block; }
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 300; color: var(--cream); margin-bottom: .8rem;
+    }
+    .page-header p {
+      color: rgba(245,237,217,.6); font-size: .95rem;
+      max-width: 460px; margin: 0 auto; line-height: 1.75;
+    }
+
+    /* ── LOCATION SECTION ── */
+    .location-section {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; padding: 5.5rem 5%; align-items: start;
+    }
+    .location-info .section-label { display: block; margin-bottom: .8rem; }
+    .location-info h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 300;
+      color: var(--brown-deep); line-height: 1.15; margin-bottom: 2rem;
+    }
+
+    /* ── HOURS ── */
+    .hours-card {
+      background: var(--cream); border: 1.5px solid rgba(201,151,58,.2);
+      border-radius: 6px; padding: 1.5rem; margin-bottom: 2rem;
+    }
+    .hours-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; color: var(--brown-deep); margin-bottom: 1rem;
+      padding-bottom: .6rem; border-bottom: 1px solid rgba(92,51,23,.12);
+    }
+    .hours-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .5rem 0;
+      border-bottom: 1px solid rgba(92,51,23,.06); font-size: .85rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--text-mid); font-weight: 400; }
+    .hours-time { color: var(--brown-deep); font-weight: 500; }
+    .hours-today .hours-day { color: var(--gold); font-weight: 500; }
+    .hours-today .hours-time { color: var(--gold); }
+
+    /* ── CONTACT ITEMS ── */
+    .contact-items { margin-bottom: 2rem; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: .9rem;
+      font-size: .87rem; color: var(--text-mid); line-height: 1.6;
+      padding: .6rem 0; border-bottom: 1px solid rgba(92,51,23,.06);
+    }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-icon { font-size: 1rem; flex-shrink: 0; margin-top: .1rem; }
+
+    /* ── MAP ── */
+    .map-container {
+      border-radius: 6px; overflow: hidden;
+      box-shadow: 0 12px 40px rgba(44,26,14,.15);
+      position: sticky; top: calc(var(--nav-h) + 1.5rem);
+    }
+    .map-embed {
+      width: 100%; height: 420px; display: block; border: none;
+    }
+    .map-directions-btn {
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+      width: 100%; padding: 1rem;
+      background: var(--brown-deep); color: var(--cream);
+      font-family: 'Jost', sans-serif; font-size: .78rem; font-weight: 500;
+      letter-spacing: .12em; text-transform: uppercase;
+      border: none; cursor: pointer; text-decoration: none;
+      transition: background .2s;
+    }
+    .map-directions-btn:hover { background: var(--brown-mid); }
+
+    /* ── FAQ / AMENITIES ── */
+    .amenities-section {
+      background: var(--cream); padding: 5rem 5%;
+    }
+    .amenities-head { text-align: center; margin-bottom: 3rem; }
+    .amenities-head .section-label { display: block; margin-bottom: .7rem; }
+    .amenities-head h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 300; color: var(--brown-deep);
+    }
+    .amenities-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem;
+      max-width: 900px; margin: 0 auto;
+    }
+    .amenity-item {
+      text-align: center; padding: 1.5rem 1rem;
+      background: var(--cream-light); border-radius: 6px;
+      border: 1.5px solid rgba(201,151,58,.12);
+    }
+    .amenity-icon { font-size: 1.8rem; display: block; margin-bottom: .7rem; }
+    .amenity-item h4 { font-size: .82rem; font-weight: 500; color: var(--brown-deep); margin-bottom: .3rem; }
+    .amenity-item p { font-size: .75rem; color: var(--text-light); line-height: 1.5; }
+
+    /* ── CTA ── */
+    .contact-cta {
+      background: linear-gradient(135deg, var(--brown-mid), var(--brown-deep));
+      padding: 5rem 5%; text-align: center;
+    }
+    .contact-cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 300; color: var(--cream); margin-bottom: .8rem;
+    }
+    .contact-cta p {
+      color: rgba(245,237,217,.6); font-size: .9rem;
+      max-width: 400px; margin: 0 auto 2rem; line-height: 1.75;
+    }
+    .contact-cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .location-section { grid-template-columns: 1fr; gap: 2.5rem; }
+      .map-container { position: static; }
+      .map-embed { height: 300px; }
+      .amenities-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 560px) {
+      .amenities-grid { grid-template-columns: 1fr 1fr; }
+      .contact-cta-btns { flex-direction: column; padding: 0 1rem; }
+      .contact-cta-btns .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body data-page="contact.html">
+  <div class="page-content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <span class="section-label">Come In</span>
+      <h1>Find Us</h1>
+      <p>We're in the heart of New Baneshwor, Kathmandu — open 7 days a week, rain or shine.</p>
+    </div>
+
+    <!-- LOCATION SECTION -->
+    <section class="location-section">
+      <div class="location-info">
+        <span class="section-label">Opening Hours</span>
+        <h2>Come in, make<br/>yourself at home</h2>
+
+        <div class="hours-card">
+          <h4>📅 This Week's Hours</h4>
+          <div class="hours-row hours-today">
+            <span class="hours-day">Saturday (Today)</span>
+            <span class="hours-time">8:00 AM – 11:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Monday – Wednesday</span>
+            <span class="hours-time">7:00 AM – 9:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Thursday</span>
+            <span class="hours-time">7:00 AM – 10:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Friday</span>
+            <span class="hours-time">7:00 AM – 11:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Sunday</span>
+            <span class="hours-time">8:00 AM – 11:00 PM</span>
+          </div>
+        </div>
+
+        <div class="contact-items">
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <span>New Baneshwor Sankhamul, Kathmandu 44600, Nepal</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📞</span>
+            <span>+977 1 4422 888</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">✉️</span>
+            <span>hello@mukeshbrewhaven.com</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">🌐</span>
+            <span>www.mukeshbrewhaven.com</span>
+          </div>
+        </div>
+
+        <button class="btn btn-dark" onclick="openModal('reservation')">Book Your Table</button>
+      </div>
+
+      <!-- MAP -->
+      <div class="map-container">
+        <iframe
+          class="map-embed"
+          title="Mukesh Brew Haven location"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.7!2d85.3312256!3d27.6788887!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb197dc1858317%3A0x66c1d87713aef527!2sSankhamul%20Park!5e0!3m2!1sen!2snp!4v1680000000000"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <a
+          href="https://www.google.com/maps/dir//Sankhamul+Park,+Kathmandu+44600"
+          target="_blank"
+          rel="noopener"
+          class="map-directions-btn">
+          📍 Get Directions in Google Maps →
+        </a>
+      </div>
+    </section>
+
+    <!-- AMENITIES -->
+    <section class="amenities-section">
+      <div class="amenities-head">
+        <span class="section-label">What We Offer</span>
+        <h2>Everything you need, right here</h2>
+      </div>
+      <div class="amenities-grid">
+        <div class="amenity-item">
+          <span class="amenity-icon">📶</span>
+          <h4>Free Wi-Fi</h4>
+          <p>High-speed fibre — perfect for working remotely.</p>
+        </div>
+        <div class="amenity-item">
+          <span class="amenity-icon">🔌</span>
+          <h4>Charging Points</h4>
+          <p>Plugs and USB ports at every table.</p>
+        </div>
+        <div class="amenity-item">
+          <span class="amenity-icon">🅿️</span>
+          <h4>Parking</h4>
+          <p>Free parking for guests on the side street.</p>
+        </div>
+        <div class="amenity-item">
+          <span class="amenity-icon">♿</span>
+          <h4>Accessible</h4>
+          <p>Wheelchair accessible entrance and seating.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="contact-cta">
+      <h2>We'll have your table ready.</h2>
+      <p>Whether it's a quiet morning or a special evening — we'd love to have you.</p>
+      <div class="contact-cta-btns">
+        <button class="btn btn-primary" onclick="openModal('reservation')">Reserve a Table</button>
+        <button class="btn btn-outline" onclick="openModal('order')">Order Online</button>
+      </div>
+    </section>
+
+  </div>
+  <script src="shared.js"></script>
+</body>
+</html>

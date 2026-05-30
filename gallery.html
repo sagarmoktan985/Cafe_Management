@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery & Reviews — Mukesh Brew Haven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: linear-gradient(135deg, var(--brown-deep), var(--brown-mid));
+      padding: 6rem 5% 3.5rem; text-align: center;
+    }
+    .page-header .section-label { margin-bottom: .8rem; display: block; }
+    .page-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 300; color: var(--cream); margin-bottom: .8rem;
+    }
+    .page-header p {
+      color: rgba(245,237,217,.6); font-size: .95rem;
+      max-width: 460px; margin: 0 auto; line-height: 1.75;
+    }
+
+    /* ── GALLERY ── */
+    .gallery-section { padding: 4.5rem 5%; }
+    .section-head { text-align: center; margin-bottom: 3rem; }
+    .section-head .section-label { display: block; margin-bottom: .7rem; }
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 300; color: var(--brown-deep);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 260px);
+      gap: 10px;
+    }
+    .gallery-item {
+      position: relative; overflow: hidden; border-radius: 4px; cursor: pointer;
+    }
+    .gallery-item:first-child {
+      grid-column: span 2; grid-row: span 2;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s cubic-bezier(.16,1,.3,1);
+    }
+    .gallery-item:hover img { transform: scale(1.07); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: rgba(27,14,6,0); display: flex;
+      align-items: flex-end; padding: 1rem 1.2rem;
+      transition: background .35s;
+    }
+    .gallery-item:hover .gallery-overlay { background: rgba(27,14,6,.45); }
+    .gallery-overlay span {
+      font-size: .72rem; font-weight: 500; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--cream);
+      opacity: 0; transform: translateY(6px); transition: all .3s;
+    }
+    .gallery-item:hover .gallery-overlay span { opacity: 1; transform: none; }
+
+    /* ── REVIEWS ── */
+    .reviews-section { padding: 5rem 5%; background: var(--cream); }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem;
+    }
+    .review-card {
+      background: var(--white); border-radius: 6px; padding: 1.8rem;
+      box-shadow: 0 2px 16px rgba(44,26,14,.07);
+      position: relative;
+    }
+    .review-rewards-tag {
+      display: inline-block;
+      font-size: .65rem; font-weight: 500; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--gold);
+      background: rgba(201,151,58,.1); padding: .25rem .7rem;
+      border-radius: 100px; margin-bottom: 1rem;
+    }
+    .review-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem; line-height: .8; color: var(--gold);
+      display: block; margin-bottom: .5rem;
+    }
+    .review-text {
+      font-size: .88rem; color: var(--text-mid);
+      line-height: 1.75; font-style: italic; margin-bottom: 1rem;
+    }
+    .review-stars { color: var(--gold); font-size: .9rem; margin-bottom: 1rem; }
+    .review-author { display: flex; align-items: center; gap: .8rem; }
+    .review-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      object-fit: cover; flex-shrink: 0;
+    }
+    .review-name {
+      font-size: .85rem; font-weight: 500; color: var(--brown-deep); display: block;
+    }
+    .review-meta {
+      font-size: .72rem; color: var(--text-light); display: block; margin-top: .1rem;
+    }
+
+    /* ── REWARDS ── */
+    .rewards-section {
+      background: var(--brown-deep); padding: 5.5rem 5%; text-align: center;
+    }
+    .rewards-section .section-label { color: var(--gold-light); }
+    .rewards-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem,4vw,3rem); font-weight: 300; color: var(--cream);
+      margin: .8rem 0 1rem;
+    }
+    .rewards-section > p {
+      color: rgba(245,237,217,.6); font-size: .92rem;
+      max-width: 500px; margin: 0 auto 3.5rem; line-height: 1.75;
+    }
+    .rewards-steps {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 2rem; max-width: 800px; margin: 0 auto 3rem;
+    }
+    .rewards-step {
+      background: rgba(245,237,217,.05); border: 1px solid rgba(245,237,217,.1);
+      border-radius: 6px; padding: 2rem 1.4rem; text-align: center;
+    }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--gold); color: var(--brown-deep);
+      font-size: .75rem; font-weight: 600; margin-bottom: .8rem;
+    }
+    .step-icon { font-size: 1.8rem; display: block; margin-bottom: .8rem; }
+    .rewards-step h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; color: var(--cream); margin-bottom: .5rem;
+    }
+    .rewards-step p {
+      font-size: .82rem; color: rgba(245,237,217,.55); line-height: 1.65;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .reviews-grid { grid-template-columns: 1fr; max-width: 500px; margin-left: auto; margin-right: auto; }
+      .rewards-steps { grid-template-columns: 1fr; max-width: 380px; }
+    }
+    @media (max-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 180px);
+      }
+      .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 150px);
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body data-page="gallery.html">
+  <div class="page-content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <span class="section-label">Through the Lens</span>
+      <h1>Gallery & Reviews</h1>
+      <p>A visual story of our craft, our community, and the moments that make Brew Haven home.</p>
+    </div>
+
+    <!-- GALLERY -->
+    <section class="gallery-section">
+      <div class="section-head">
+        <span class="section-label">Life at the Haven</span>
+        <h2>See the Space</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=85&auto=format&fit=crop" alt="Café atmosphere"/>
+          <div class="gallery-overlay"><span>Atmosphere</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&q=85&auto=format&fit=crop" alt="Latte art"/>
+          <div class="gallery-overlay"><span>Latte Art</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=500&q=85&auto=format&fit=crop" alt="Pastries"/>
+          <div class="gallery-overlay"><span>Pastries</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&q=85&auto=format&fit=crop" alt="Coffee beans"/>
+          <div class="gallery-overlay"><span>Our Beans</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=500&q=85&auto=format&fit=crop" alt="Cozy seating"/>
+          <div class="gallery-overlay"><span>Our Space</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews-section">
+      <div class="section-head">
+        <span class="section-label">Guest Voices</span>
+        <h2>Stories from Our Community</h2>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <span class="review-rewards-tag">⭐ 340 pts earned</span>
+          <span class="review-quote">"</span>
+          <p class="review-text">The moment you walk in, the aroma alone is worth the trip. The oat milk cortado is unlike anything I've tasted in Kathmandu.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">
+            <img class="review-avatar" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&q=80&auto=format&fit=crop&crop=face" alt="Priya"/>
+            <div>
+              <span class="review-name">Priya Sharma</span>
+              <span class="review-meta">Loyal member since opening</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <span class="review-rewards-tag">⭐ 820 pts earned</span>
+          <span class="review-quote">"</span>
+          <p class="review-text">We celebrated our anniversary here and Mukesh personally came to our table with a complimentary cake. That's family hospitality at its finest.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">
+            <img class="review-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&auto=format&fit=crop&crop=face" alt="Rohan"/>
+            <div>
+              <span class="review-name">Rohan & Asha Thapa</span>
+              <span class="review-meta">Gold Rewards Member</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <span class="review-rewards-tag">⭐ 150 pts earned</span>
+          <span class="review-quote">"</span>
+          <p class="review-text">I work from here every Tuesday. The wifi is fast, the cold brew is perfect, and the staff remembers my name. Pure bliss.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-author">
+            <img class="review-avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80&auto=format&fit=crop&crop=face" alt="Maya"/>
+            <div>
+              <span class="review-name">Maya Karmacharya</span>
+              <span class="review-meta">Silver Rewards Member</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REWARDS -->
+    <section class="rewards-section">
+      <span class="section-label">Brew Rewards Program</span>
+      <h2>Earn Points. Enjoy More.</h2>
+      <p>Every sip, every bite — your loyalty builds into delicious rewards. Join free and start earning today.</p>
+      <div class="rewards-steps">
+        <div class="rewards-step">
+          <span class="step-num">1</span>
+          <span class="step-icon">🛒</span>
+          <h4>Shop & Earn</h4>
+          <p>Every Rs. 100 spent = 10 Brew Points — online or in-café.</p>
+        </div>
+        <div class="rewards-step">
+          <span class="step-num">2</span>
+          <span class="step-icon">📈</span>
+          <h4>Grow Your Balance</h4>
+          <p>Points never expire. Save them up or use whenever you like.</p>
+        </div>
+        <div class="rewards-step">
+          <span class="step-num">3</span>
+          <span class="step-icon">🎁</span>
+          <h4>Redeem for Rewards</h4>
+          <p>250 pts = free drink. 500 pts = free meal. 1,000 pts = VIP experience.</p>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="openModal('rewards')">Join Brew Rewards — It's Free</button>
+    </section>
+
+  </div>
+  <script src="shared.js"></script>
+</body>
+</html>
